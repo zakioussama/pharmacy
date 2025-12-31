@@ -1,0 +1,38 @@
+Master Project Prompt: Healthcare Clinic & Pharmacy Suite
+Context: I have a robust Node.js/Express backend that is 100% compliant with a multi-role management system. I need to build a high-fidelity React (Vite) frontend that mirrors this backend's complexity, specifically tailored for a Healthcare Clinic & Pharmacy environment.
+
+1. Architectural Foundations
+Tech Stack: React (Vite), Tailwind CSS, Shadcn/UI, TanStack Query (React Query), and Lucide React icons.
+
+Role-Based Access (RBAC): Implement a protected routing system for four roles: Administrator, Doctor (Supervisor), Pharmacist (Agent), and Patient (Client).
+
+State Management: Use Zustand for global Auth/Role state and React Query for all server-side data fetching from the /api endpoints.
+
+2. Dashboard Requirements (Mapping to Backend Modules)
+Build four distinct dashboard views that consume the following backend logic:
+
+Admin Dashboard (Office Module): Display "Daily Finance Reports" (income vs. expenses), "Product Profitability" charts, "Agent Attendance" logs, and a master "Audit Log" viewer.
+
+Doctor Dashboard (Supervisor/Sales): A "Patient Queue" system. It must include a modal for "Clinical Consultation" where doctors can view a patient's Sales History (Medical History) and create new Sales (Prescriptions).
+
+Pharmacist Dashboard (Agent/Inventory): A real-time inventory view focused on "Account Inventory Management." Include a "Low Stock" alert system and a "Dispensing" interface that handles the transactional lifecycle of freeing inventory profiles.
+
+Patient Portal (Client): A simplified view for the patient to see their own records, active prescriptions, and notification system for renewal requests.
+
+3. Feature Deep-Dive (CRUD & Automation)
+Complex Forms: Create a "Prescription Creator" using react-hook-form and zod. It must fetch sales_attributes to allow selection of medication variants (dosage, duration, price).
+
+Internal Ticketing: Build a "Clinical Communication" sidebar using the Internal Support Module logic. Doctors "assign" prescription tickets to the Pharmacy, and Pharmacists mark them as "resolved".
+
+Audit & Transparency: Every CUD (Create, Update, Delete) action in the UI must be designed to trigger the backend's logAction utility, specifically for sensitive medical data.
+
+Notification System: Implement a "Bell" icon with a dropdown that displays typed notifications for "Inventory Requests," "Low Stock Warnings," and "Ticket Assignments".
+
+4. UI/UX & Compliance
+Privacy Mode: Add a toggle to blur/hide "Patient Names" and "Diagnosis" in the UI until hovered, ensuring data privacy in clinical settings.
+
+Transactional Safety: Ensure that "Delete" actions (like cancelling an appointment or prescription) follow the backend's transactional logic to safely return items to inventory.
+
+Responsibility: Use the "Office" module logic to create an Attendance check-in/out button for staff in the sidebar.
+
+Instructions for Cursor: 1. Initialize the Vite project with Tailwind and Shadcn. 2. Create the folder structure: /src/components, /src/hooks, /src/pages, /src/services, and /src/store. 3. Generate the api.js service file mapping to my existing backend routes (/api/dashboard, /api/sales, /api/office, etc.). 4. Begin by building the Layout component with a role-aware sidebar.

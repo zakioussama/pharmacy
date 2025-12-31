@@ -1,0 +1,104 @@
+Task:
+Build a Node.js + Express backend for a Healthcare Clinic & Pharmacy Suite frontend built with React + Vite + TypeScript, TailwindCSS, Shadcn/UI, React Query, Zustand, react-hook-form, and Zod. The backend must fully support authentication, role-based access control (RBAC), and all API routes used by the frontend (frontend/src/services/api.js). Use MySQL as the database.
+
+Requirements:
+
+Environment & Setup
+
+Use Node.js (latest LTS)
+
+Use Express
+
+Connect to MySQL database
+
+Use dotenv for environment variables
+
+Enable CORS to allow requests from http://localhost:5173
+
+Include a .env.example file with DB and JWT settings
+
+Authentication & RBAC
+
+User roles: admin, doctor, pharmacist, patient
+
+Implement login with JWT tokens
+
+Include middleware to protect routes based on user role
+
+Store passwords securely (hashed with bcrypt)
+
+Database
+
+MySQL tables for:
+
+users (id, name, email, password, role)
+
+prescriptions (id, patientId, doctorId, medication, dosage, status)
+
+inventory (id, name, stock, lowStockThreshold)
+
+attendance (id, userId, type: check-in/check-out, timestamp)
+
+notifications (id, userId, message, read)
+
+audit_logs (id, userId, action, timestamp)
+
+tickets (id, patientId, subject, message, status, assigneeId)
+
+Include example seed data for testing
+
+API Routes (match frontend/src/services/api.js)
+
+/auth/login → login, return JWT and role
+
+/auth/logout → invalidate token (optional)
+
+/auth/me → get current user info
+
+/dashboard/* → finance reports, patient queue, inventory, etc.
+
+/sales/* → prescriptions CRUD
+
+/office/attendance/* → check-in/check-out, status
+
+/inventory/* → stock management, dispensing
+
+/support/tickets/* → internal ticketing system
+
+/notifications/* → get, mark as read
+
+/patients/* → records, medical history
+
+Middleware
+
+Authentication middleware to verify JWT
+
+Role-based authorization middleware
+
+Error handling middleware
+
+Other
+
+Use JSON responses in the format expected by the frontend
+
+Include database connection pooling
+
+Provide instructions to run backend:
+
+npm install
+
+Set up .env with DB and JWT keys
+
+npm run dev
+
+Ensure all routes are accessible to frontend at http://localhost:8080/api
+
+Optional: provide example requests for testing with curl or Postman
+
+Output Request:
+
+Generate the complete folder structure, with controllers, routes, middleware, models, and server file.
+
+Make sure the API matches exactly the endpoints expected by frontend/src/services/api.js in the frontend.
+
+Include any necessary package.json dependencies and scripts.
